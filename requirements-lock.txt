@@ -1,0 +1,48 @@
+﻿# Locked CPU environment for bogqt 0.1.0, recorded from the Python 3.11.9 venv.
+# torch is the CPU wheel. Install it from the CPU index before this file,
+# otherwise a plain PyPI resolver may select a CUDA build:
+#
+#   python -m pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+#   python -m pip install -r requirements-lock.txt
+#   python -m pip install -e . --no-deps
+#
+# setuptools is required for the editable install. It is present in the venv
+# (78.1.0) even though `pip freeze` omitted it while describing this checkout.
+setuptools==78.1.0
+cloudpickle==3.1.3
+colorama==0.4.6
+contourpy==1.3.3
+cycler==0.12.1
+filelock==4.2.4
+fonttools==4.69.1
+fsspec==2026.9.0
+iniconfig==2.3.1
+Jinja2==3.1.6
+joblib==1.6.0
+kiwisolver==1.5.1
+MarkupSafe==3.0.3
+matplotlib==3.11.2
+mpmath==1.3.0
+narwhals==2.30.0
+networkx==3.6.1
+numpy==2.4.6
+packaging==26.4
+pandas==3.1.2
+pillow==13.0.0
+pluggy==1.7.0
+psutil==7.2.2
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.2.0
+python-dateutil==4.0.0
+PyYAML==6.0.4
+qutip==5.3.1
+ruff==0.17.6
+scikit-learn==1.9.1
+scipy==1.17.1
+sympy==1.14.0
+threadpoolctl==3.8.0
+torch==2.15.0+cpu
+tqdm==4.70.1
+typing_extensions==4.16.0
+tzdata==2026.6

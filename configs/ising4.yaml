@@ -1,0 +1,31 @@
+# Validation chain. Same Hamiltonian, noise, and X_3 observable as the N=8 study.
+physics:
+  n_spins: 4
+  boundary: open
+  J: 1.0
+  hx: 1.0
+  hz: 0.3
+  gamma: 0.2
+  noise_convention: gamma_times_ZrhoZ_minus_rho
+  initial_state: all_up_z
+  observable: X
+  observable_site_zero_based: 3
+  final_time: 2.0
+numerics:
+  time_step: 0.01
+  splitting: symmetric_H_dephasing_H
+  complex_dtype: complex128
+learning:
+  feature_basis: singles_and_nearest_pairs
+  max_starting_states: 1000
+  short_runs_per_state: 8
+  validation_fraction_by_state: 0.2
+  short_horizon: 0.01
+  preparation_budget_seconds_per_primary_noise_setting: 1800
+benchmark:
+  target_absolute_rmse: 0.02
+  pilot_trajectories: 256
+  independent_batches: 20
+  device: cpu
+  batch_size: 256
+  seed: 12345

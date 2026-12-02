@@ -1,0 +1,72 @@
+# Primary N=8 study. Values match the implementation plan. Optional keys below
+# the required blocks have defaults and can be omitted.
+physics:
+  n_spins: 8
+  boundary: open
+  J: 1.0
+  hx: 1.0
+  hz: 0.3
+  gamma: 0.2
+  noise_convention: gamma_times_ZrhoZ_minus_rho
+  initial_state: all_up_z
+  observable: X
+  observable_site_zero_based: 3
+  final_time: 2.0
+numerics:
+  time_step: 0.01
+  time_steps_study: [0.02, 0.01, 0.005]
+  splitting: symmetric_H_dephasing_H
+  hamiltonian_propagator: dense_expm
+  complex_dtype: complex128
+  real_dtype: float64
+reference:
+  qutip_rtol: 1.0e-8
+  qutip_atol: 1.0e-8
+  qutip_nsteps: 100000
+  stability_tol: 0.002
+learning:
+  feature_basis: singles_and_nearest_pairs
+  max_starting_states: 1000
+  short_runs_per_state: 8
+  validation_fraction_by_state: 0.2
+  short_horizon: 0.01
+  state_distribution: product
+  rollout_fraction: 0.0
+  ridge_lambda: null
+  ridge_lambdas: [1.0e-8, 1.0e-6, 1.0e-4, 1.0e-2, 1.0]
+  ridge_target: full
+  fix_identity_feature: true
+  feature_scaling: none
+  horizon_check_states: 32
+  horizon_runs_per_state: 4
+  preparation_budget_seconds_per_primary_noise_setting: 1800
+benchmark:
+  target_absolute_rmse: 0.02
+  bias_allocation: 0.005
+  pilot_trajectories: 256
+  independent_batches: 20
+  noise_strengths: [0.05, 0.2, 1.0]
+  device: cpu
+  batch_size: 256
+  batch_sizes_sweep: [64, 256, 1024]
+  seed: 12345
+  methods:
+    - ordinary
+    - local_observable
+    - equation_guide
+    - learned_guide
+    - control_variate
+    - predictor_alone
+  control_variate_beta: 1.0
+  control_variate_calibrate: false
+  control_variate_guide: learned
+  calibration_pilot_trajectories: 256
+  profile: true
+  accuracy_reference: continuous
+  max_production_trajectories: 1000000
+  min_production_trajectories: 32
+mixing:
+  degeneracy_tol: 1.0e-12
+  probability_tol: 1.0e-8
+  eig_residual_tol: 1.0e-6
+  hermiticity_tol: 1.0e-6
